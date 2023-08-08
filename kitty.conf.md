@@ -1,4 +1,4 @@
-``
+``` bash
 enable_audio_bell no
 
 include color.ini
@@ -46,3 +46,4 @@ map ctrl+shift+t new_tab_with_cwd
 background_opacity 0.85
 
 shell zsh
+```
