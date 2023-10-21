@@ -1,5 +1,4 @@
 ``` bash
-
 # /etc/zsh/zshrc: system-wide .zshrc file for zsh(1).
 #
 # This file is sourced only for interactive shells. It
@@ -113,42 +112,55 @@ if (( ${${(@f)"$(</etc/os-release)"}[(I)ID*=*ubuntu]} )) &&
   autoload -U compinit
   compinit
 fi
-alias httport='/opt/httportenum/optimized.sh'
-alias obsidian='/opt/Obsidian/Obsidian-1.2.8.AppImage & disown'
 
+
+alias lsa="lsd -la"
+alias ls -la="lsd -la"
+alias ls="lsd"
+alias bat="batcat -l java"
+alias burpsuite="/usr/bin/burpsuite &> /dev/null & disown"
 function rokit(){
- 
-  /usr/bin/kitty &>/dev/null & disown
+   /usr/bin/kitty -o allow_remote_control=yes & disown
+}
 
+function setTarget(){
+	
+	greenColour="\e[0;32m\033[1m"
+	endColour="\033[0m\e[0m"
+	redColour="\e[0;31m\033[1m"
+	
+	target=$1
+	echo -n "$1" > /home/seba/.config/polybar/cuts/scripts/custom/target.txt &>/dev/null
+	echo -e "\n ${redColour} $1 ${greenColour}Establecida como máquina víctima${endColour} 💀"
+}
+
+#Clean history
+function cleanHis(){
+	echo "" > ~/.zsh_history
 }
 
 
-function cleanDocker (){
-	docker rm $(docker ps -a -q) --force 2>/dev/null
-        docker rmi $(docker images -q) 2>/dev/null
-        docker network rm $(docker network ls -q) 2>/dev/null
-        docker volume rm $(docker volume ls -q) 2>/dev/null
+#Dicctionarys
+DIRMED='/usr/share/SecLists/Discovery/Web-Content/directory-list-2.3-medium.txt '
+DIRBIG='/usr/share/SecLists/Discovery/Web-Content/directory-list-2.3-big.txt'
+ROCKYOU='/usr/share/wordlists/rockyou.txt'
+
+function extractPorts(){
+	ports="$(cat $1 | grep -oP '\d{1,5}/open' | awk '{print $1}' FS='/' | xargs | tr ' ' ',')"
+	ip_address="$(cat $1 | grep -oP '\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}' | sort -u | head -n 1)"
+	echo -e "\n[*] Extracting information...\n" > extractPorts.tmp
+	echo -e "\t[*] IP Address: $ip_address"  >> extractPorts.tmp
+	echo -e "\t[*] Open ports: $ports\n"  >> extractPorts.tmp
+	echo $ports | tr -d '\n' | xclip -sel clip
+	echo -e "[*] Ports copied to clipboard\n"  >> extractPorts.tmp
+	cat extractPorts.tmp; rm extractPorts.tmp
 }
 
-function infile(){
-  if [[ ! $1 ]] || [[ ! $2 ]]; then
-     echo -e "\n[!] Uso infile <ruta> <contenido>\n" 
-   else
-     echo -e "\n[+] Buscando el contenido de archivo en: ${1}"; tput civis
-     files=$((grep -r "${2}" $1 | grep -v "infile" | cut -d ":" -f1) 2>/dev/null)
 
-     if [[ $files ]]; then 
-        clear
-        echo -e "\n[+] Coincidencias en archivos \n"
-        echo -e "$files" | sort | uniq | while read -r line; do echo -e "\n\t${line}"; done
-	tput cnorm
-     else
-       clear
-       echo -e "\n[!] No se encontraron archivos\n" &>2; tput cnorm
-    fi
- fi
+function logKill(){
+    find /var/log -type f | xargs -I {} shred -zun 10 -v {} &>/dev/null
+    echo "" > ~/.zsh_history
+    echo "" > ~/.bash_history
 }
-
-DISABLE_AUTO_TITLE="true"
 
  ```
