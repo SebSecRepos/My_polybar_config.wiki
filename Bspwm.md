@@ -1,3 +1,5 @@
+
+```bash
 #!/bin/sh
 wmname LG3D &
 setxkbmap -layout us -variant intl
@@ -26,4 +28,8 @@ bspc rule -a Kupfer.py focus=on
 bspc rule -a Screenkey manage=off
 bspc config border_width 1
 vmware-user-suid-wrapper
+
+
+```
+
 
