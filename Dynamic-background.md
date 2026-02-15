@@ -1,5 +1,3 @@
-Buenas, comparto una forma de tener imágenes de fondo dinámicas con bspwm y feh, espero les funcione, utiliza systemd, hasta ahora me funciona muy bien
-
 
 > No ejecutar como *root*
 
