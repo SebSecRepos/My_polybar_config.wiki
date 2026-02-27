@@ -35,9 +35,9 @@ ln -s /opt/switch_background/switch_background.sh /usr/bin/switch_background
 
 ## Creamos archivos de
 ```bash
-mkdir -p ~/.config/systemd/$(whoami)/
-touch  ~/.config/systemd/$(whoami)/background.image.service
-touch  ~/.config/systemd/$(whoami)/background.image.timer
+mkdir -p ~/.config/systemd/user/
+touch  ~/.config/systemd/user/background.image.service
+touch  ~/.config/systemd/user/background.image.timer
 ```
 
 ## background.image.service
